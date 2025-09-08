@@ -383,7 +383,7 @@ Game.init = function () {
 		return "Naquadah Single Rod (MI:F)"
 	  case Fuels.NAQUADAH_2:
 		return "Naquadah Double Rod (MI:F)"
-	  case Fuels.NAQUADAH_1:
+	  case Fuels.NAQUADAH_4:
 		return "Naquadah Quad Rod (MI:F)"
     }
   };

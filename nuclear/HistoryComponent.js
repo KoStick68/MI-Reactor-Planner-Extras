@@ -169,9 +169,9 @@ class NuclearProductionHistoryComponent extends IntegerHistoryComponent {
           return NuclearProductionHistoryComponentType.carbonPlateConsumption;
         case Items.CONTROL_ROD:
           return NuclearProductionHistoryComponentType.controlRodConsumption;
-		case Items.NAQUADAH_1:
-		case Items.NAQUADAH_2:
-		case Items.NAQUADAH_4:
+		case Fuels.NAQUADAH_1:
+		case Fuels.NAQUADAH_2:
+		case Fuels.NAQUADAH_4:
 		  return NuclearProductionHistoryComponentType.naquadahRodConsumption;
       }
     })();
