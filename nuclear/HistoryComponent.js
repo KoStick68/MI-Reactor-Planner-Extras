@@ -122,6 +122,7 @@ const NuclearProductionHistoryComponentType = Object.freeze(
       "invarPlateConsumption",
       "carbonPlateConsumption",
       "controlRodConsumption",
+	  "naquadahRodConsumption",
     ].map((type, i) => [type, i])
   )
 );
@@ -168,6 +169,10 @@ class NuclearProductionHistoryComponent extends IntegerHistoryComponent {
           return NuclearProductionHistoryComponentType.carbonPlateConsumption;
         case Items.CONTROL_ROD:
           return NuclearProductionHistoryComponentType.controlRodConsumption;
+		case Items.NAQUADAH_1:
+		case Items.NAQUADAH_2:
+		case Items.NAQUADAH_4:
+		  return NuclearProductionHistoryComponentType.naquadahRodConsumption;
       }
     })();
 
