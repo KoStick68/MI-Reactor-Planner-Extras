@@ -61,6 +61,10 @@ const Isotopes = Object.freeze({
   URANIUM_235: new IsotopeFuelParams(0.6, 0.35, 2400, 900, 2300, 8, 0.5),
   URANIUM_238: new IsotopeFuelParams(0.6, 0.3, 3200, 1000, 3000, 6, 0.3),
   PLUTONIUM: new IsotopeFuelParams(0.9, 0.25, 2100, 600, 2000, 9, 0.25),
+  /* 
+  External nuclear components
+  */
+  NAQUADAH: new IsotopeFuelParams(0.8, 0.6, 4200, 1200, 3300, 16, 4),
 });
 
 const FuelIsotopes = Object.freeze({
@@ -69,4 +73,5 @@ const FuelIsotopes = Object.freeze({
   HE_URANIUM: IsotopeFuelParams.mix(Isotopes.URANIUM_238, Isotopes.URANIUM_235, 1.0 / 3),
   LE_MOX: IsotopeFuelParams.mix(Isotopes.URANIUM_238, Isotopes.PLUTONIUM, 1.0 / 9),
   HE_MOX: IsotopeFuelParams.mix(Isotopes.URANIUM_238, Isotopes.PLUTONIUM, 1.0 / 3),
+  NAQUADAH: Isotopes.NAQUADAH,
 });
