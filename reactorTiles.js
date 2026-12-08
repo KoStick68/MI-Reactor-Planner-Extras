@@ -200,6 +200,13 @@ Game.load = function () {
     [Fuels.HE_URANIUM_4, "assets/item/he_uranium_fuel_rod_quad.png"],
 
     [Items.CONTROL_ROD, "assets/item/cadmium_control_rod.png"],
+	
+	/* 
+	External rod materials
+	*/
+	[Fuels.NAQUADAH_1, "assets/item/naquadah_fuel_rod.png"],
+    [Fuels.NAQUADAH_2, "assets/item/naquadah_fuel_rod_double.png"],
+    [Fuels.NAQUADAH_4, "assets/item/naquadah_fuel_rod_quad.png"],
   ];
 
   const materialPositions = [
@@ -211,6 +218,8 @@ Game.load = function () {
     [Fuels.HE_MOX_1, Fuels.HE_MOX_2, Fuels.HE_MOX_4],
     [Fuels.HE_URANIUM_1, Fuels.HE_URANIUM_2, Fuels.HE_URANIUM_4],
     [Items.CONTROL_ROD],
+	[],
+	[Fuels.NAQUADAH_1, Fuels.NAQUADAH_2, Fuels.NAQUADAH_4],
     [],
     [Items.SMALL_HEAT_EXCHANGER, Items.LARGE_HEAT_EXCHANGER],
     [],
@@ -394,6 +403,15 @@ Game.init = async function () {
         return "HE Uranium Quad Rod";
       case Items.CONTROL_ROD:
         return "Control Rod";
+	/* 
+	External nuclear components
+	*/
+	  case Fuels.NAQUADAH_1:
+		return "Naquadah Single Rod (MI:F)"
+	  case Fuels.NAQUADAH_2:
+		return "Naquadah Double Rod (MI:F)"
+	  case Fuels.NAQUADAH_4:
+		return "Naquadah Quad Rod (MI:F)"
     }
   };
 
@@ -752,7 +770,6 @@ Game._drawReactorStatistics = function (fluidFrame) {
   const heUraniumRodConsumption = Simulator.productionHistory.getAverage(
     NuclearProductionHistoryComponentType.heUraniumRodConsumption
   );
-
   const invarPlateConsumption = Simulator.productionHistory.getAverage(
     NuclearProductionHistoryComponentType.invarPlateConsumption
   );
@@ -761,6 +778,12 @@ Game._drawReactorStatistics = function (fluidFrame) {
   );
   const controlRodConsumption = Simulator.productionHistory.getAverage(
     NuclearProductionHistoryComponentType.controlRodConsumption
+  );
+  /* 
+  External nuclear components
+  */
+  const naquadahRodConsumption = Simulator.productionHistory.getAverage(
+    NuclearProductionHistoryComponentType.naquadahRodConsumption
   );
 
   this.statistics.clearRect(0, 0, this.statisticsCanvas.width, this.statisticsCanvas.height);
@@ -805,13 +828,20 @@ Game._drawReactorStatistics = function (fluidFrame) {
   addFluid("  Deuterium            ", deuteriumProduction);
   addFluid("  Tritium              ", tritiumProduction);
 
-  const isotopeNet = (fromUranium, fromLeMox, fromLeUranium, fromHeMox, fromHeUranium) => {
+  const isotopeNet = (fromUranium, fromLeMox, fromLeUranium, fromHeMox, fromHeUranium, fromNaquadah) => {
     return (
       (uraniumRodConsumption * fromUranium +
         leMoxRodConsumption * fromLeMox +
         leUraniumRodConsumption * fromLeUranium +
         heMoxRodConsumption * fromHeMox +
-        heUraniumRodConsumption * fromHeUranium) /
+        heUraniumRodConsumption * fromHeUranium +
+		naquadahRodConsumption * fromNaquadah) /
+      9
+    );
+  };
+  const otherNet = (fromNaquadah) => {
+    return (
+      (naquadahRodConsumption * fromNaquadah) /
       9
     );
   };
@@ -822,13 +852,17 @@ Game._drawReactorStatistics = function (fluidFrame) {
   addRod("  LE Uranium Rod         ", leUraniumRodConsumption);
   addRod("  HE Mox Rod             ", heMoxRodConsumption);
   addRod("  HE Uranium Rod         ", heUraniumRodConsumption);
+  addRod("  Naquadah Rod           ", naquadahRodConsumption);
   addRod("  Control Rod            ", controlRodConsumption);
   addRod("  Invar Plate            ", invarPlateConsumption);
   addRod("  Carbon Plate           ", carbonPlateConsumption);
   rods("ISOTOPE NET", TEXT_COLOR_3);
-  addRod("  Uranium 235            ", isotopeNet(1, 0, -3, 0, -9));
-  addRod("  Uranium 238            ", isotopeNet(53, -24, -24, -18, -18));
-  addRod("  Plutonium              ", isotopeNet(27, 21, 24, 9, 18));
+  addRod("  Uranium 235            ", isotopeNet(1, 0, -3, 0, -9, 18));
+  addRod("  Uranium 238            ", isotopeNet(53, -24, -24, -18, -18, 0));
+  addRod("  Plutonium              ", isotopeNet(27, 21, 24, 9, 18, 24));
+  rods("OTHER NET", TEXT_COLOR_3);
+  addRod("  Tantalum               ", otherNet(12));
+  addRod("  Palladium              ", otherNet(24));
 };
 
 Game.render = function () {

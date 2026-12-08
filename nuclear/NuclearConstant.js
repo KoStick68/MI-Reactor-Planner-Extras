@@ -82,7 +82,7 @@ const [Fuels, FuelData] = (() => {
     keys[key] = Symbol(key);
     data.push(Object.freeze({ key: keys[key], isotope: isotope, size: size, depleted: isotope + "_DEPLETED" }));
   };
-  ["URANIUM", "LE_MOX", "LE_URANIUM", "HE_MOX", "HE_URANIUM"].forEach((type) => {
+  ["URANIUM", "LE_MOX", "LE_URANIUM", "HE_MOX", "HE_URANIUM", "NAQUADAH"].forEach((type) => {
     rod(type + "_1", type, 1);
     rod(type + "_2", type, 2);
     rod(type + "_4", type, 4);
