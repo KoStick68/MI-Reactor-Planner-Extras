@@ -5,10 +5,10 @@ Nuclear reactor planner for [Modern Industrialization](https://github.com/Aztech
 Originaly made by warbaque
 [Repository](https://github.com/warbaque/MI-Reactor-Planner/blob/main/README.md)
 
-Modified by KonStick68 to include Naquadah from MI:Foudation, and possibly other modpacks in the future
+Modified by KoStick68 to include Naquadah from MI:Foudation, and possibly other modpacks in the future
 Feel free to suggest materials to be added or submit pull requests.
 
-Planner is deployed on github pages: https://konstick68.github.io/MI-Reactor-Planner-Extras
+Planner is deployed on github pages: https://kostick68.github.io/MI-Reactor-Planner-Extras
 
 ## Reactor examples
 
